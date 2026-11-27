@@ -1,0 +1,216 @@
+{
+    "data": {
+        "question": {
+            "questionId": "4325",
+            "questionFrontendId": "4099",
+            "categoryTitle": "Algorithms",
+            "boundTopicId": 4051355,
+            "title": "Minimum Operations to Sort With Locked Indices",
+            "titleSlug": "minimum-operations-to-sort-with-locked-indices",
+            "content": "<p>You are given an integer array <code>nums</code> of length <code>n</code>, where <code>nums</code> is a <strong><span data-keyword=\"permutation-array\">permutation</span></strong> of the integers in the range <code>[1, n]</code>.</p>\n\n<p>You are also given a <span data-keyword=\"binary-array\"><strong>binary</strong> array</span> <code>locked</code> of length <code>n</code> and an integer <code>k</code>.</p>\n\n<ul>\n\t<li><code>locked[i] = 1</code> means index <code>i</code> is locked.</li>\n\t<li><code>locked[i] = 0</code> means index <code>i</code> is unlocked.</li>\n</ul>\n\n<p>You may perform the following operations in <strong>any order</strong>:</p>\n\n<ul>\n\t<li><strong>Swap:</strong> Choose an index <code>i</code> such that both indices <code>i</code> and <code>i + 1</code> are currently unlocked, and swap <code>nums[i]</code> and <code>nums[i + 1]</code>.</li>\n\t<li><strong>Unlock:</strong> Choose an index <code>i</code> such that <code>locked[i] = 1</code> and <strong>permanently</strong> unlock it by setting <code>locked[i] = 0</code>.</li>\n</ul>\n\n<p>You may perform any number of swap operations but <strong>at most</strong> <code>k</code> unlock operations.</p>\n\n<p>Return the <strong>minimum total number of operations</strong> required to sort <code>nums</code> in <strong><span data-keyword=\"strictly-increasing-array\">strictly increasing</span></strong> order. If it is impossible, return -1.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">nums = [2,1,3,4], locked = [0,1,0,1], k = 1</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">2</span></p>\n\n<p><strong>Explanation:</strong></p>\n\n<ul>\n\t<li>Unlock index 1. The array <code>locked</code> becomes <code>[0,0,0,1]</code>.</li>\n\t<li>Swap <code>nums[0]</code> and <code>nums[1]</code>. The array <code>nums</code> becomes <code>[1,2,3,4]</code>.</li>\n</ul>\n\n<p>The total number of operations is <code>1 + 1 = 2</code>.</p>\n</div>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">nums = [3,1,2], locked = [1,0,1], k = 2</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">4</span></p>\n\n<p><strong>Explanation:</strong></p>\n\n<ul>\n\t<li>Unlock indices 0 and 2. All indices are now unlocked.</li>\n\t<li>Swap indices 0 and 1. The array <code>nums</code> becomes <code>[1,3,2]</code>.</li>\n\t<li>Swap indices 1 and 2. The array <code>nums</code> becomes <code>[1,2,3]</code>.</li>\n</ul>\n\n<p>The total number of operations is <code>2 + 2 = 4</code>.</p>\n</div>\n\n<p><strong class=\"example\">Example 3:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">nums = [2,3,1], locked = [1,0,0], k = 0</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">-1</span></p>\n\n<p><strong>Explanation:</strong></p>\n\n<p>Index 0 is locked, so its value cannot be moved. Since <code>k = 0</code>, no indices can be unlocked. Therefore, sorting the array is impossible.</p>\n</div>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= n == nums.length == locked.length &lt;= 2000</code></li>\n\t<li><code>1 &lt;= nums[i] &lt;= n</code></li>\n\t<li><code>0 &lt;= locked[i] &lt;= 1</code></li>\n\t<li><code>nums</code> is a permutation of the integers in the range <code>[1, n]</code>.</li>\n\t<li><code>0 &lt;= k &lt;= n</code></li>\n</ul>\n\n<p>&nbsp;</p>\nCan you solve this in <code>O(nlog(n))</code>?",
+            "translatedTitle": "将锁定数组排序的最少操作次数",
+            "translatedContent": "<p>给你一个长度为 <code>n</code> 的整数数组 <code>nums</code>，其中 <code>nums</code> 是范围 <code>[1, n]</code> 内整数的一个&nbsp;<strong><span data-keyword=\"permutation-array\">排列</span></strong>。</p>\n\n<p>同时给你一个长度为 <code>n</code> 的&nbsp;<strong><span data-keyword=\"binary-array\">二进制</span>&nbsp;</strong>数组 <code>locked</code> 和一个整数 <code>k</code>。</p>\n\n<ul>\n\t<li><code>locked[i] = 1</code> 表示下标 <code>i</code> 已锁定。</li>\n\t<li><code>locked[i] = 0</code> 表示下标 <code>i</code> 已解锁。</li>\n</ul>\n\n<p>你可以按&nbsp;<strong>任意顺序&nbsp;</strong>执行以下操作：</p>\n\n<ul>\n\t<li><strong>交换：</strong>选择一个下标 <code>i</code>，需满足下标 <code>i</code> 和 <code>i + 1</code> 当前都处于解锁状态，然后交换 <code>nums[i]</code> 和 <code>nums[i + 1]</code>。</li>\n\t<li><strong>解锁：</strong>选择一个下标 <code>i</code>，满足 <code>locked[i] = 1</code>，并通过将 <code>locked[i] = 0</code> 来&nbsp;<strong>永久&nbsp;</strong>解锁它。</li>\n</ul>\n\n<p>你可以执行任意次数的交换操作，但&nbsp;<strong>最多&nbsp;</strong>只能执行 <code>k</code> 次解锁操作。</p>\n\n\n<p>返回将 <code>nums</code>&nbsp;排序为&nbsp;<strong><span data-keyword=\"strictly-increasing-array\">严格递增</span>&nbsp;</strong>顺序所需的&nbsp;<strong>最小总操作次数&nbsp;</strong>。如果不可能，则返回 -1。</p>\n\n<p>&nbsp;</p>\n\n<p><strong class=\"example\">示例 1：</strong></p>\n\n<div class=\"example-block\">\n<p><strong>输入：</strong> <span class=\"example-io\">nums = [2,1,3,4], locked = [0,1,0,1], k = 1</span></p>\n\n<p><strong>输出：</strong> <span class=\"example-io\">2</span></p>\n\n<p><strong>解释：</strong></p>\n\n<ul>\n\t<li>解锁下标 1。数组 <code>locked</code> 变为 <code>[0,0,0,1]</code>。</li>\n\t<li>交换 <code>nums[0]</code> 和 <code>nums[1]</code>。数组 <code>nums</code> 变为 <code>[1,2,3,4]</code>。</li>\n</ul>\n\n<p>总操作次数为 <code>1 + 1 = 2</code>。</p>\n</div>\n\n<p><strong class=\"example\">示例 2：</strong></p>\n\n<div class=\"example-block\">\n<p><strong>输入：</strong> <span class=\"example-io\">nums = [3,1,2], locked = [1,0,1], k = 2</span></p>\n\n<p><strong>输出：</strong> <span class=\"example-io\">4</span></p>\n\n<p><strong>解释：</strong></p>\n\n<ul>\n\t<li>解锁下标 0 和 2。此时所有下标都已解锁。</li>\n\t<li>交换下标 0 和 1。数组 <code>nums</code> 变为 <code>[1,3,2]</code>。</li>\n\t<li>交换下标 1 和 2。数组 <code>nums</code> 变为 <code>[1,2,3]</code>。</li>\n</ul>\n\n<p>总操作次数为 <code>2 + 2 = 4</code>。</p>\n</div>\n\n<p><strong class=\"example\">示例 3：</strong></p>\n\n<div class=\"example-block\">\n<p><strong>输入：</strong> <span class=\"example-io\">nums = [2,3,1], locked = [1,0,0], k = 0</span></p>\n\n<p><strong>输出：</strong> <span class=\"example-io\">-1</span></p>\n\n<p><strong>解释：</strong></p>\n\n<p>下标 0 被锁定，因此它的值无法被移动。由于 <code>k = 0</code>，无法解锁任何下标。因此，无法对数组进行排序。</p>\n</div>\n\n<p>&nbsp;</p>\n\n<p><strong>提示：</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= n == nums.length == locked.length &lt;= 2000</code></li>\n\t<li><code>1 &lt;= nums[i] &lt;= n</code></li>\n\t<li><code>0 &lt;= locked[i] &lt;= 1</code></li>\n\t<li><code>nums</code> 是范围 <code>[1, n]</code> 内整数的一个排列。</li>\n\t<li><code>0 &lt;= k &lt;= n</code></li>\n</ul>\n",
+            "isPaidOnly": false,
+            "difficulty": "Medium",
+            "likes": 2,
+            "dislikes": 0,
+            "isLiked": null,
+            "similarQuestions": "[]",
+            "contributors": [],
+            "langToValidPlayground": "{\"cpp\": true, \"java\": true, \"python3\": true, \"python\": true, \"javascript\": false, \"typescript\": false, \"csharp\": false, \"c\": false, \"golang\": false, \"kotlin\": false, \"swift\": false, \"rust\": false, \"ruby\": false, \"php\": false, \"dart\": false, \"scala\": false, \"elixir\": false, \"erlang\": false, \"racket\": false, \"cangjie\": false, \"bash\": false, \"html\": false, \"pythonml\": false, \"react\": false, \"vanillajs\": false, \"mysql\": false, \"mssql\": false, \"postgresql\": false, \"oraclesql\": false, \"pythondata\": false}",
+            "topicTags": [
+                {
+                    "name": "Greedy",
+                    "slug": "greedy",
+                    "translatedName": "贪心",
+                    "__typename": "TopicTagNode"
+                },
+                {
+                    "name": "Binary Indexed Tree",
+                    "slug": "binary-indexed-tree",
+                    "translatedName": "树状数组",
+                    "__typename": "TopicTagNode"
+                },
+                {
+                    "name": "Segment Tree",
+                    "slug": "segment-tree",
+                    "translatedName": "线段树",
+                    "__typename": "TopicTagNode"
+                },
+                {
+                    "name": "Array",
+                    "slug": "array",
+                    "translatedName": "数组",
+                    "__typename": "TopicTagNode"
+                },
+                {
+                    "name": "Divide and Conquer",
+                    "slug": "divide-and-conquer",
+                    "translatedName": "分治",
+                    "__typename": "TopicTagNode"
+                },
+                {
+                    "name": "Sorting",
+                    "slug": "sorting",
+                    "translatedName": "排序",
+                    "__typename": "TopicTagNode"
+                },
+                {
+                    "name": "Merge Sort",
+                    "slug": "merge-sort",
+                    "translatedName": "归并排序",
+                    "__typename": "TopicTagNode"
+                }
+            ],
+            "companyTagStats": null,
+            "codeSnippets": [
+                {
+                    "lang": "C++",
+                    "langSlug": "cpp",
+                    "code": "class Solution {\npublic:\n    int minOperations(vector<int>& nums, vector<int>& locked, int k) {\n        \n    }\n};",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Java",
+                    "langSlug": "java",
+                    "code": "class Solution {\n    public int minOperations(int[] nums, int[] locked, int k) {\n        \n    }\n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Python3",
+                    "langSlug": "python3",
+                    "code": "class Solution:\n    def minOperations(self, nums: list[int], locked: list[int], k: int) -> int:\n        ",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Python",
+                    "langSlug": "python",
+                    "code": "class Solution(object):\n    def minOperations(self, nums, locked, k):\n        \"\"\"\n        :type nums: List[int]\n        :type locked: List[int]\n        :type k: int\n        :rtype: int\n        \"\"\"\n        ",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "JavaScript",
+                    "langSlug": "javascript",
+                    "code": "/**\n * @param {number[]} nums\n * @param {number[]} locked\n * @param {number} k\n * @return {number}\n */\nvar minOperations = function(nums, locked, k) {\n    \n};",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "TypeScript",
+                    "langSlug": "typescript",
+                    "code": "function minOperations(nums: number[], locked: number[], k: number): number {\n    \n};",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "C#",
+                    "langSlug": "csharp",
+                    "code": "public class Solution {\n    public int MinOperations(int[] nums, int[] locked, int k) {\n        \n    }\n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "C",
+                    "langSlug": "c",
+                    "code": "int minOperations(int* nums, int numsSize, int* locked, int lockedSize, int k) {\n    \n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Go",
+                    "langSlug": "golang",
+                    "code": "func minOperations(nums []int, locked []int, k int) int {\n    \n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Kotlin",
+                    "langSlug": "kotlin",
+                    "code": "class Solution {\n    fun minOperations(nums: IntArray, locked: IntArray, k: Int): Int {\n        \n    }\n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Swift",
+                    "langSlug": "swift",
+                    "code": "class Solution {\n    func minOperations(_ nums: [Int], _ locked: [Int], _ k: Int) -> Int {\n        \n    }\n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Rust",
+                    "langSlug": "rust",
+                    "code": "impl Solution {\n    pub fn min_operations(nums: Vec<i32>, locked: Vec<i32>, k: i32) -> i32 {\n        \n    }\n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Ruby",
+                    "langSlug": "ruby",
+                    "code": "# @param {Integer[]} nums\n# @param {Integer[]} locked\n# @param {Integer} k\n# @return {Integer}\ndef min_operations(nums, locked, k)\n    \nend",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "PHP",
+                    "langSlug": "php",
+                    "code": "class Solution {\n\n    /**\n     * @param Integer[] $nums\n     * @param Integer[] $locked\n     * @param Integer $k\n     * @return Integer\n     */\n    function minOperations($nums, $locked, $k) {\n        \n    }\n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Dart",
+                    "langSlug": "dart",
+                    "code": "class Solution {\n  int minOperations(List<int> nums, List<int> locked, int k) {\n    \n  }\n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Scala",
+                    "langSlug": "scala",
+                    "code": "object Solution {\n    def minOperations(nums: Array[Int], locked: Array[Int], k: Int): Int = {\n        \n    }\n}",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Elixir",
+                    "langSlug": "elixir",
+                    "code": "defmodule Solution do\n  @spec min_operations(nums :: [integer], locked :: [integer], k :: integer) :: integer\n  def min_operations(nums, locked, k) do\n    \n  end\nend",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Erlang",
+                    "langSlug": "erlang",
+                    "code": "-spec min_operations(Nums :: [integer()], Locked :: [integer()], K :: integer()) -> integer().\nmin_operations(Nums, Locked, K) ->\n  .",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Racket",
+                    "langSlug": "racket",
+                    "code": "(define/contract (min-operations nums locked k)\n  (-> (listof exact-integer?) (listof exact-integer?) exact-integer? exact-integer?)\n  )",
+                    "__typename": "CodeSnippetNode"
+                },
+                {
+                    "lang": "Cangjie",
+                    "langSlug": "cangjie",
+                    "code": "class Solution {\n    func minOperations(nums: Array<Int64>, locked: Array<Int64>, k: Int64): Int64 {\n\n    }\n}",
+                    "__typename": "CodeSnippetNode"
+                }
+            ],
+            "stats": "{\"totalAccepted\": \"915\", \"totalSubmission\": \"1.8K\", \"totalAcceptedRaw\": 915, \"totalSubmissionRaw\": 1848, \"acRate\": \"49.5%\"}",
+            "hints": [
+                "<strong>1a (Prefix Analysis)</strong>: Sorting by adjacent swaps requires at least the inversion count, and that number of swaps is achievable whenever the necessary positions are unlocked.",
+                "<strong>1b (Prefix Analysis)</strong>: A locked index <code>i</code> can remain locked exactly when <code>nums[i] == i + 1</code> and <code>max(nums[0..i]) == i + 1</code>. Otherwise, its element must move or another element must cross that position.",
+                "<strong>1c (Prefix Analysis)</strong>: Count the locked positions that must be unlocked. If their number exceeds <code>k</code>, return -1. Otherwise, add that number to the inversion count.",
+                "<strong>2a (Inversion Intervals)</strong>: For every inversion <code>i &lt; j</code> with <code>nums[i] &gt; nums[j]</code>, every position in <code>[i, j]</code> must be unlocked before sorting can finish.",
+                "<strong>2b (Inversion Intervals)</strong>: Enumerate inversions and use a difference array to mark the union of their intervals. Count the initially locked positions in this union, check the unlock budget, and add their count to the number of inversions."
+            ],
+            "solution": null,
+            "status": null,
+            "sampleTestCase": "[2,1,3,4]\r\n[0,1,0,1]\r\n1\r",
+            "metaData": "{\n  \"name\": \"minOperations\",\n  \"params\": [\n    {\n      \"name\": \"nums\",\n      \"type\": \"integer[]\"\n    },\n    {\n      \"type\": \"integer[]\",\n      \"name\": \"locked\"\n    },\n    {\n      \"type\": \"integer\",\n      \"name\": \"k\"\n    }\n  ],\n  \"return\": {\n    \"type\": \"integer\"\n  }\n}",
+            "judgerAvailable": true,
+            "judgeType": "large",
+            "mysqlSchemas": [],
+            "enableRunCode": true,
+            "envInfo": "{\"cpp\":[\"C++\",\"<p>\\u7248\\u672c\\uff1a<code>clang 19<\\/code> \\u91c7\\u7528\\u6700\\u65b0 C++ 23 \\u6807\\u51c6\\uff0c\\u5e76\\u4f7f\\u7528 GCC 14 \\u63d0\\u4f9b\\u7684 <code>libstdc++<\\/code>\\u3002<\\/p>\\r\\n\\r\\n<p>\\u7f16\\u8bd1\\u65f6\\uff0c\\u5c06\\u4f1a\\u91c7\\u7528 <code>-O2<\\/code> \\u7ea7\\u4f18\\u5316\\uff0c\\u5e76\\u63d0\\u4f9b <code>-gline-tables-only<\\/code> \\u53c2\\u6570\\u3002<a href=\\\"https:\\/\\/github.com\\/google\\/sanitizers\\/wiki\\/AddressSanitizer\\\" target=\\\"_blank\\\">AddressSanitizer<\\/a> \\u4e5f\\u88ab\\u5f00\\u542f\\u6765\\u68c0\\u6d4b <code>out-of-bounds<\\/code> \\u548c <code>use-after-free<\\/code> \\u9519\\u8bef\\u3002<\\/p>\\r\\n\\r\\n<p>\\u4e3a\\u4e86\\u4f7f\\u7528\\u65b9\\u4fbf\\uff0c\\u5927\\u90e8\\u5206\\u6807\\u51c6\\u5e93\\u7684\\u5934\\u6587\\u4ef6\\u5df2\\u7ecf\\u88ab\\u81ea\\u52a8\\u5bfc\\u5165\\u3002<\\/p>\"],\"java\":[\"Java\",\"<p>\\u7248\\u672c\\uff1a<code>OpenJDK 25<\\/code>\\u3002\\u4f7f\\u7528\\u7f16\\u8bd1\\u53c2\\u6570 <code>--enable-preview --release 25<\\/code><\\/p>\\r\\n\\r\\n<p>\\u4e3a\\u4e86\\u65b9\\u4fbf\\u8d77\\u89c1\\uff0c\\u5927\\u90e8\\u5206\\u6807\\u51c6\\u5e93\\u7684\\u5934\\u6587\\u4ef6\\u5df2\\u88ab\\u5bfc\\u5165\\u3002<\\/p>\\r\\n\\r\\n<p>\\u5305\\u542b Pair \\u7c7b: https:\\/\\/docs.oracle.com\\/javase\\/8\\/javafx\\/api\\/javafx\\/util\\/Pair.html <\\/p>\"],\"python\":[\"Python\",\"<p>\\u7248\\u672c\\uff1a <code>Python 2.7.18<\\/code><\\/p>\\r\\n\\r\\n<p>\\u4e3a\\u4e86\\u65b9\\u4fbf\\u8d77\\u89c1\\uff0c\\u5927\\u90e8\\u5206\\u5e38\\u7528\\u5e93\\u5df2\\u7ecf\\u88ab\\u81ea\\u52a8 \\u5bfc\\u5165\\uff0c\\u5982\\uff1a<a href=\\\"https:\\/\\/docs.python.org\\/2\\/library\\/array.html\\\" target=\\\"_blank\\\">array<\\/a>, <a href=\\\"https:\\/\\/docs.python.org\\/2\\/library\\/bisect.html\\\" target=\\\"_blank\\\">bisect<\\/a>, <a href=\\\"https:\\/\\/docs.python.org\\/2\\/library\\/collections.html\\\" target=\\\"_blank\\\">collections<\\/a>\\u3002\\u5982\\u679c\\u60a8\\u9700\\u8981\\u4f7f\\u7528\\u5176\\u4ed6\\u5e93\\u51fd\\u6570\\uff0c\\u8bf7\\u81ea\\u884c\\u5bfc\\u5165\\u3002<\\/p>\\r\\n\\r\\n<p>\\u6ce8\\u610f Python 2.7 <a href=\\\"https:\\/\\/www.python.org\\/dev\\/peps\\/pep-0373\\/\\\" target=\\\"_blank\\\">\\u5df2\\u4e0d\\u518d\\u7ef4\\u62a4<\\/a>\\u3002 \\u5982\\u60f3\\u4f7f\\u7528\\u6700\\u65b0\\u7248\\u7684Python\\uff0c\\u8bf7\\u9009\\u62e9Python 3\\u3002<\\/p>\"],\"c\":[\"C\",\"<p>\\u7248\\u672c\\uff1a<code>GCC 14<\\/code>\\uff0c\\u91c7\\u7528 GNU11 \\u6807\\u51c6\\u3002<\\/p>\\r\\n\\r\\n<p>\\u7f16\\u8bd1\\u65f6\\uff0c\\u5c06\\u4f1a\\u91c7\\u7528 <code>-O2<\\/code> \\u7ea7\\u4f18\\u5316\\uff0c\\u5e76\\u63d0\\u4f9b <code>-g1<\\/code> \\u53c2\\u6570\\u3002 <a href=\\\"https:\\/\\/github.com\\/google\\/sanitizers\\/wiki\\/AddressSanitizer\\\" target=\\\"_blank\\\">AddressSanitizer<\\/a> \\u4e5f\\u88ab\\u5f00\\u542f\\u6765\\u68c0\\u6d4b <code>out-of-bounds<\\/code> \\u548c <code>use-after-free<\\/code> \\u9519\\u8bef\\u3002<\\/p>\\r\\n\\r\\n<p>\\u4e3a\\u4e86\\u4f7f\\u7528\\u65b9\\u4fbf\\uff0c\\u5927\\u90e8\\u5206\\u6807\\u51c6\\u5e93\\u7684\\u5934\\u6587\\u4ef6\\u5df2\\u7ecf\\u88ab\\u81ea\\u52a8\\u5bfc\\u5165\\u3002<\\/p>\\r\\n\\r\\n<p>\\u60a8\\u53ef\\u4ee5\\u4f7f\\u7528 <a href=\\\"https:\\/\\/docs.gtk.org\\/glib\\/index.html\\\" target=\\\"_blank\\\">GLib 2.0<\\/a> \\u63d0\\u4f9b\\u7684\\u6570\\u636e\\u7ed3\\u6784\\uff0c\\u5982 <code>GQueue<\\/code>\\u3001<code>GTree<\\/code> \\u7b49\\u3002<\\/p>\\r\\n\\r\\n<p>\\u5982\\u60f3\\u4f7f\\u7528\\u54c8\\u5e0c\\u8868\\u8fd0\\u7b97\\uff0c\\u60a8\\u4e5f\\u53ef\\u4ee5\\u4f7f\\u7528 <a href=\\\"https:\\/\\/troydhanson.github.io\\/uthash\\/\\\" target=\\\"_blank\\\">uthash<\\/a>\\uff0c<code>\\\"uthash.h\\\"<\\/code> \\u5df2\\u7ecf\\u9ed8\\u8ba4\\u88ab\\u5bfc\\u5165\\u3002<\\/p>\\r\\n\\r\\n<p>\\u60a8\\u8fd8\\u53ef\\u4ee5\\u4f7f\\u7528 <a href=\\\"https:\\/\\/github.com\\/stclib\\/STC\\/tree\\/v5.0\\/docs\\\" target=\\\"_blank\\\">STC v5.0<\\/a> \\u63d0\\u4f9b\\u7684\\u7c7b\\u578b\\u5b89\\u5168\\u5bb9\\u5668\\uff0c\\u5982 <code>vec<\\/code>\\u3001<code>deque<\\/code>\\u3001<code>list<\\/code>\\u3001<code>hmap<\\/code>\\u3001<code>hset<\\/code>\\u3001<code>smap<\\/code>\\uff08\\u6709\\u5e8f\\u8868\\uff09\\u3001<code>sset<\\/code>\\u3001<code>pqueue<\\/code>\\uff08\\u5806\\uff09\\u3001<code>cstr<\\/code>\\uff08\\u5b57\\u7b26\\u4e32\\uff09\\u7b49\\u3002STC \\u6ca1\\u6709\\u9ed8\\u8ba4\\u5bfc\\u5165\\uff1a\\u5148\\u7528 <code>#define i_type<\\/code> \\u6307\\u5b9a\\u7c7b\\u578b\\u540d\\u548c\\u5143\\u7d20\\u7c7b\\u578b\\uff0c\\u518d\\u5bfc\\u5165\\u5bf9\\u5e94\\u5934\\u6587\\u4ef6\\uff0c\\u540c\\u4e00\\u4e2a\\u5934\\u6587\\u4ef6\\u53ef\\u4ee5\\u7528\\u4e0d\\u540c\\u7c7b\\u578b\\u591a\\u6b21\\u5bfc\\u5165\\u3002\\u7528\\u6cd5\\u8bf7\\u4ee5 v5.0 \\u7684\\u6587\\u6863\\u4e3a\\u51c6\\u3002\\u8bf7\\u770b\\u5982\\u4e0b\\u793a\\u4f8b\\uff1a<\\/p>\\r\\n\\r\\n<p><b>1. \\u6700\\u5c0f\\u5806\\uff1a<\\/b>\\r\\n<pre>\\r\\n#define i_type MinHeap, int\\r\\n#define i_cmp -c_default_cmp   \\/* \\u9ed8\\u8ba4\\u662f\\u6700\\u5927\\u5806\\uff0c\\u53d6\\u53cd\\u540e\\u4e3a\\u6700\\u5c0f\\u5806 *\\/\\r\\n#include &lt;stc\\/pqueue.h&gt;\\r\\n\\r\\nMinHeap heap = {0};\\r\\nMinHeap_push(&amp;heap, 3);\\r\\nint top = *MinHeap_top(&amp;heap);\\r\\nMinHeap_pop(&amp;heap);\\r\\nMinHeap_drop(&amp;heap);\\r\\n<\\/pre>\\r\\n<\\/p>\\r\\n\\r\\n<p><b>2. \\u7528\\u54c8\\u5e0c\\u8868\\u8ba1\\u6570\\uff1a<\\/b>\\r\\n<pre>\\r\\n#define i_type Counter, int, int   \\/* \\u7c7b\\u578b\\u540d, \\u952e\\u7c7b\\u578b, \\u503c\\u7c7b\\u578b *\\/\\r\\n#include &lt;stc\\/hmap.h&gt;\\r\\n\\r\\nCounter cnt = {0};\\r\\nCounter_insert(&amp;cnt, x, 0).ref-&gt;second++;\\r\\nconst Counter_value *v = Counter_get(&amp;cnt, x);   \\/* \\u4e0d\\u5b58\\u5728\\u65f6\\u4e3a NULL *\\/\\r\\nc_foreach (it, Counter, cnt) {\\r\\n    printf(\\\"%d: %d\\\\n\\\", it.ref-&gt;first, it.ref-&gt;second);\\r\\n}\\r\\nCounter_drop(&amp;cnt);\\r\\n<\\/pre>\\r\\n<\\/p>\"],\"csharp\":[\"C#\",\"<p><a href=\\\"https:\\/\\/learn.microsoft.com\\/en-us\\/dotnet\\/csharp\\/whats-new\\/csharp-14\\\" target=\\\"_blank\\\">C# 14<\\/a> \\u8fd0\\u884c\\u5728 .NET 10 \\u4e0a<\\/p>\"],\"javascript\":[\"JavaScript\",\"<p>\\u7248\\u672c\\uff1a<code>Node.js 26.12.1<\\/code><\\/p>\\r\\n\\r\\n<p><a href=\\\"https:\\/\\/lodash.com\\\" target=\\\"_blank\\\">lodash.js@4.17.21<\\/a> \\u5e93\\u5df2\\u7ecf\\u9ed8\\u8ba4\\u88ab\\u5305\\u542b\\u3002<\\/p>\\r\\n\\r\\n<p> \\u60a8\\u53ef\\u4f7f\\u7528 <a href=\\\"https:\\/\\/datastructures-js.info\\/docs\\\" target=\\\"_blank\\\"> datastructures-js <\\/a>\\u5e93\\u6240\\u63d0\\u4f9b\\u7684\\u6570\\u636e\\u7ed3\\u6784\\uff0c\\u7248\\u672c\\u4fe1\\u606f\\uff1a<\\/p>\\r\\n\\r\\n<p>\\r\\n<pre>\\r\\n\\\"@datastructures-js\\/binary-search-tree\\\": \\\"5.4.0\\\"\\r\\n\\\"@datastructures-js\\/deque\\\": \\\"1.0.8\\\"\\r\\n\\\"@datastructures-js\\/graph\\\": \\\"5.3.1\\\"\\r\\n\\\"@datastructures-js\\/heap\\\": \\\"4.3.7\\\"\\r\\n\\\"@datastructures-js\\/linked-list\\\": \\\"6.1.4\\\"\\r\\n\\\"@datastructures-js\\/priority-queue\\\": \\\"6.3.5\\\"\\r\\n\\\"@datastructures-js\\/queue\\\": \\\"4.3.0\\\"\\r\\n\\\"@datastructures-js\\/set\\\": \\\"4.2.2\\\"\\r\\n\\\"@datastructures-js\\/stack\\\": \\\"3.1.6\\\"\\r\\n\\\"@datastructures-js\\/trie\\\": \\\"4.2.3\\\"\\r\\n<\\/pre>\\r\\n<\\/p>\\r\\n\\r\\n<p>\\u5bf9\\u4e8e Binary Search Tree, Trie \\u548c Graph\\uff0c\\u56e0\\u5176\\u53d8\\u91cf\\u547d\\u540d\\u4e0e\\u4e00\\u4e9b\\u9898\\u76ee\\u51b2\\u7a81\\uff0c\\u60a8\\u9700\\u8981\\u5728\\u4f7f\\u7528\\u65f6\\u624b\\u52a8\\u5bfc\\u5165\\u5b83\\u4eec\\u3002<\\/p>\"],\"ruby\":[\"Ruby\",\"<p>\\u4f7f\\u7528 <code>Ruby 4.0<\\/code> \\u6267\\u884c<\\/p>\\r\\n\\r\\n<p>\\u4e00\\u4e9b\\u5e38\\u7528\\u7684\\u6570\\u636e\\u7ed3\\u6784\\u5df2\\u5728 Algorithms \\u6a21\\u5757\\u4e2d\\u63d0\\u4f9b\\uff1ahttps:\\/\\/www.rubydoc.info\\/github\\/kanwei\\/algorithms\\/Algorithms<\\/p>\"],\"swift\":[\"Swift\",\"<p>\\u7248\\u672c\\uff1a<code>Swift 6.4.1<\\/code>\\uff0c\\u4f7f\\u7528 Swift 5 \\u8bed\\u8a00\\u6a21\\u5f0f<\\/p>\\r\\n\\r\\n<p>\\u60a8\\u53ef\\u4ee5\\u4f7f\\u7528 <a href=\\\"https:\\/\\/github.com\\/apple\\/swift-algorithms\\/tree\\/1.2.0\\\" target=\\\"_blank\\\">swift-algorithms 1.2.0<\\/a>\\uff0c<a href=\\\"https:\\/\\/github.com\\/apple\\/swift-collections\\/tree\\/1.1.4\\\" target=\\\"_blank\\\">swift-collections 1.1.4<\\/a> \\u548c <a href=\\\"https:\\/\\/github.com\\/apple\\/swift-numerics\\/tree\\/1.0.2\\\" target=\\\"_blank\\\">swift-numerics 1.0.2<\\/a><\\/p>\\r\\n\\r\\n<p>\\u6211\\u4eec\\u901a\\u5e38\\u4fdd\\u8bc1\\u66f4\\u65b0\\u5230 <a href=\\\"https:\\/\\/swift.org\\/download\\/\\\" target=\\\"_blank\\\">Apple\\u653e\\u51fa\\u7684\\u6700\\u65b0\\u7248Swift<\\/a>\\u3002\\u5982\\u679c\\u60a8\\u53d1\\u73b0Swift\\u4e0d\\u662f\\u6700\\u65b0\\u7248\\u7684\\uff0c\\u8bf7\\u8054\\u7cfb\\u6211\\u4eec\\uff01\\u6211\\u4eec\\u5c06\\u5c3d\\u5feb\\u66f4\\u65b0\\u3002<\\/p>\"],\"golang\":[\"Go\",\"<p>\\u7248\\u672c\\uff1a<code>Go 1.27<\\/code><\\/p>\\r\\n\\r\\n<p>\\u652f\\u6301 <a href=\\\"https:\\/\\/pkg.go.dev\\/github.com\\/emirpasic\\/gods@v1.18.1\\\" target=\\\"_blank\\\">https:\\/\\/pkg.go.dev\\/github.com\\/emirpasic\\/gods@v1.18.1<\\/a> \\u548c <a href=\\\"https:\\/\\/pkg.go.dev\\/github.com\\/emirpasic\\/gods\\/v2@v2.0.0-alpha\\\" target=\\\"_blank\\\">https:\\/\\/pkg.go.dev\\/github.com\\/emirpasic\\/gods\\/v2@v2.0.0-alpha<\\/a> \\u7b2c\\u4e09\\u65b9\\u5e93\\u3002<\\/p>\"],\"python3\":[\"Python3\",\"<p>\\u7248\\u672c\\uff1a<code>Python 3.14<\\/code><\\/p>\\r\\n\\r\\n<p>\\u4e3a\\u4e86\\u65b9\\u4fbf\\u8d77\\u89c1\\uff0c\\u5927\\u90e8\\u5206\\u5e38\\u7528\\u5e93\\u5df2\\u7ecf\\u88ab\\u81ea\\u52a8 \\u5bfc\\u5165\\uff0c\\u5982<a href=\\\"https:\\/\\/docs.python.org\\/3\\/library\\/array.html\\\" target=\\\"_blank\\\">array<\\/a>, <a href=\\\"https:\\/\\/docs.python.org\\/3\\/library\\/bisect.html\\\" target=\\\"_blank\\\">bisect<\\/a>, <a href=\\\"https:\\/\\/docs.python.org\\/3\\/library\\/collections.html\\\" target=\\\"_blank\\\">collections<\\/a>\\u3002 \\u5982\\u679c\\u60a8\\u9700\\u8981\\u4f7f\\u7528\\u5176\\u4ed6\\u5e93\\u51fd\\u6570\\uff0c\\u8bf7\\u81ea\\u884c\\u5bfc\\u5165\\u3002<\\/p>\\r\\n\\r\\n<p>\\u5982\\u9700\\u4f7f\\u7528 Map\\/TreeMap \\u6570\\u636e\\u7ed3\\u6784\\uff0c\\u60a8\\u53ef\\u4f7f\\u7528 <a href=\\\"http:\\/\\/www.grantjenks.com\\/docs\\/sortedcontainers\\/\\\" target=\\\"_blank\\\">sortedcontainers<\\/a> \\u5e93\\u3002<\\/p>\"],\"scala\":[\"Scala\",\"<p>\\u7248\\u672c\\uff1a<code>Scala 3.9.0<\\/code>\\uff0c\\u8fd0\\u884c\\u5728 JDK 25 \\u4e0a<\\/p>\"],\"kotlin\":[\"Kotlin\",\"<p>\\u7248\\u672c\\uff1a<code>Kotlin 2.4.21<\\/code>\\uff0c\\u8fd0\\u884c\\u5728 JDK 25 \\u4e0a<\\/p>\"],\"rust\":[\"Rust\",\"<p>\\u7248\\u672c\\uff1a<code>rust 1.99.1<\\/code>\\uff0c\\u4f7f\\u7528 edition 2024\\u3002<\\/p>\\r\\n\\r\\n<p>\\u652f\\u6301 crates.io \\u7684 <a href=\\\"https:\\/\\/crates.io\\/crates\\/rand\\\" target=\\\"_blank\\\">rand 0.10<\\/a>\\u3001<a href=\\\"https:\\/\\/crates.io\\/crates\\/regex\\\" target=\\\"_blank\\\">regex 1<\\/a> \\u548c <a href=\\\"https:\\/\\/crates.io\\/crates\\/itertools\\\" target=\\\"_blank\\\">itertools 0.15<\\/a><\\/p>\"],\"php\":[\"PHP\",\"<p><code>PHP 8.5<\\/code>.<\\/p>\\r\\n\\r\\n<p>With bcmath module.<\\/p>\"],\"typescript\":[\"TypeScript\",\"<p>TypeScript 7.0.2\\uff0cNode.js 26.12.1<\\/p>\\r\\n\\r\\n<p>Compile Options: --strict false --alwaysStrict --strictBindCallApply --strictFunctionTypes --target ES2024<\\/p>\\r\\n\\r\\n<p><a href=\\\"https:\\/\\/lodash.com\\\" target=\\\"_blank\\\">lodash.js@4.17.21<\\/a> \\u5e93\\u5df2\\u7ecf\\u9ed8\\u8ba4\\u88ab\\u5305\\u542b\\u3002<\\/p>\\r\\n\\r\\n<p> \\u60a8\\u53ef\\u4f7f\\u7528 <a href=\\\"https:\\/\\/datastructures-js.info\\/docs\\\" target=\\\"_blank\\\"> datastructures-js <\\/a>\\u5e93\\u6240\\u63d0\\u4f9b\\u7684\\u6570\\u636e\\u7ed3\\u6784\\uff0c\\u7248\\u672c\\u4fe1\\u606f\\uff1a<\\/p>\\r\\n\\r\\n<p>\\r\\n<pre>\\r\\n\\\"@datastructures-js\\/binary-search-tree\\\": \\\"5.4.0\\\"\\r\\n\\\"@datastructures-js\\/deque\\\": \\\"1.0.8\\\"\\r\\n\\\"@datastructures-js\\/graph\\\": \\\"5.3.1\\\"\\r\\n\\\"@datastructures-js\\/heap\\\": \\\"4.3.7\\\"\\r\\n\\\"@datastructures-js\\/linked-list\\\": \\\"6.1.4\\\"\\r\\n\\\"@datastructures-js\\/priority-queue\\\": \\\"6.3.5\\\"\\r\\n\\\"@datastructures-js\\/queue\\\": \\\"4.3.0\\\"\\r\\n\\\"@datastructures-js\\/set\\\": \\\"4.2.2\\\"\\r\\n\\\"@datastructures-js\\/stack\\\": \\\"3.1.6\\\"\\r\\n\\\"@datastructures-js\\/trie\\\": \\\"4.2.3\\\"\\r\\n<\\/pre>\\r\\n<\\/p>\\r\\n\\r\\n<p>\\u5bf9\\u4e8e Binary Search Tree, Trie \\u548c Graph\\uff0c\\u56e0\\u5176\\u53d8\\u91cf\\u547d\\u540d\\u4e0e\\u4e00\\u4e9b\\u9898\\u76ee\\u51b2\\u7a81\\uff0c\\u60a8\\u9700\\u8981\\u5728\\u4f7f\\u7528\\u65f6\\u624b\\u52a8\\u5bfc\\u5165\\u5b83\\u4eec\\u3002<\\/p>\"],\"racket\":[\"Racket\",\"<p><a href=\\\"https:\\/\\/docs.racket-lang.org\\/guide\\/performance.html#%28tech._c%29\\\" target=\\\"_blank\\\">Racket CS<\\/a> v9.3<\\/p>\\r\\n\\r\\n<p>\\u4f7f\\u7528 #lang racket<\\/p>\\r\\n\\r\\n<p>\\u5df2\\u9884\\u5148 (require data\\/gvector data\\/queue data\\/order data\\/heap). \\u82e5\\u9700\\u4f7f\\u7528\\u5176\\u5b83\\u6570\\u636e\\u7ed3\\u6784\\uff0c\\u53ef\\u81ea\\u884c require\\u3002<\\/p>\"],\"erlang\":[\"Erlang\",\"Erlang\\/OTP 29\"],\"elixir\":[\"Elixir\",\"Elixir 1.20 with Erlang\\/OTP 29\"],\"dart\":[\"Dart\",\"<p>Dart 3.13\\u3002\\u60a8\\u53ef\\u4ee5\\u4f7f\\u7528 <a href=\\\"https:\\/\\/pub.dev\\/packages\\/collection\\/versions\\/1.19.1\\\" target=\\\"_blank\\\">collection<\\/a> \\u5305<\\/p>\\r\\n\\r\\n<p>\\u60a8\\u7684\\u4ee3\\u7801\\u5c06\\u4f1a\\u88ab\\u4e0d\\u7f16\\u8bd1\\u76f4\\u63a5\\u8fd0\\u884c<\\/p>\"],\"cangjie\":[\"Cangjie\",\"<p>\\u7248\\u672c\\uff1a1.0.0 LTS (cjnative)<\\/p>\\r\\n\\r\\n<p>\\u7f16\\u8bd1\\u53c2\\u6570\\uff1a<code>-O2 --disable-reflection<\\/code><\\/p>\\r\\n\\r\\n<p>\\u5feb\\u901f\\u5165\\u95e8\\u8bf7\\u67e5\\u9605<a href=\\\"https:\\/\\/leetcode.cn\\/leetbook\\/detail\\/cangjie\\/\\\" target=\\\"_blank\\\">\\u300c\\u4ed3\\u9889\\u7f16\\u7a0b\\u8bed\\u8a00\\u5f00\\u53d1\\u6307\\u5357\\u300d<\\/a><\\/p>\"]}",
+            "book": null,
+            "isSubscribed": false,
+            "isDailyQuestion": false,
+            "dailyRecordStatus": null,
+            "editorType": "CKEDITOR",
+            "ugcQuestionId": null,
+            "style": "LEETCODE",
+            "exampleTestcases": "[2,1,3,4]\r\n[0,1,0,1]\r\n1\r\n[3,1,2]\r\n[1,0,1]\r\n2\r\n[2,3,1]\r\n[1,0,0]\r\n0\r",
+            "__typename": "QuestionNode"
+        }
+    }
+}
