@@ -1,0 +1,231 @@
+<p>给你一个大小为 <code>n &times; 3</code> 的二维整数数组 <code>events</code>，一个 <code>3 &times; 3</code> 的整数矩阵 <code>transitionCost</code>，以及一个长度为 3 的整数数组 <code>decay</code>。</p>
+
+<p>一共有 <code>n</code> 个时间步骤，编号为 0 到 <code>n - 1</code>。在每一个步骤中，你 <strong>恰好处于</strong> 3 个状态中的一个，分别标记为 0、1 和 2。在步骤 <code>i</code> 处于状态 <code>s</code> 可以获得 <code>events[i][s]</code> 分。</p>
+
+<p>步骤 0 的状态由你自由选择，且不需要支付任何代价。</p>
+
+<p>对于从 1 到 <code>n - 1</code> 的每个步骤 <code>i</code>，设 <code>prev</code> 为步骤 <code>i - 1</code> 的状态，<code>cur</code> 为步骤 <code>i</code> 的状态。你必须在步骤 <code>i</code> 支付 <strong>恰好一种</strong> 惩罚：</p>
+
+<ul>
+	<li>如果 <code>cur != prev</code>，你需要支付 <code>transitionCost[prev][cur]</code>。</li>
+	<li>如果 <code>cur == prev</code>，你需要支付 <code>decay[cur] * k</code>，其中 <code>k</code> 是满足步骤 <code>i - k</code> 到步骤 <code>i - 1</code> <strong>全部</strong> 处于状态 <code>cur</code> 的 <strong>最大</strong> 整数。</li>
+</ul>
+
+<p>你的 <strong>得分</strong> 是获得的所有分数 <strong>减去</strong> 支付的所有 <strong>惩罚</strong> 的总和。</p>
+
+<p>返回你能获得的 <strong>最大</strong> 得分。</p>
+
+<p>请注意，<code>transitionCost</code> 不一定是 <strong>对称</strong> 的。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<div class="example-block">
+<p><strong>输入：</strong> <span class="example-io">events = [[9,2,1],[8,3,1],[2,7,1],[9,2,1]], transitionCost = [[0,1,6],[1,0,6],[6,6,0]], decay = [4,1,1]</span></p>
+
+<p><strong>输出：</strong> <span class="example-io">27</span></p>
+
+<p><strong>解释：</strong></p>
+
+<p>选择状态 <code>[0, 0, 1, 0]</code>。</p>
+
+<table border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" style="border-collapse:collapse;">
+	<thead>
+		<tr>
+			<th scope="col" style="text-align:center;">步骤</th>
+			<th scope="col" style="text-align:center;">状态</th>
+			<th scope="col" style="text-align:center;">得分</th>
+			<th scope="col" style="text-align:center;">惩罚</th>
+			<th scope="col" style="text-align:center;">累积得分</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">9</td>
+			<td style="text-align:center;">0 (免费)</td>
+			<td style="text-align:center;">9</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">1</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">8</td>
+			<td style="text-align:center;">4 (保持, k = 1)</td>
+			<td style="text-align:center;">13</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">2</td>
+			<td style="text-align:center;">1</td>
+			<td style="text-align:center;">7</td>
+			<td style="text-align:center;">1 (切换)</td>
+			<td style="text-align:center;">19</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">3</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">9</td>
+			<td style="text-align:center;">1 (切换)</td>
+			<td style="text-align:center;">27</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>因此，答案是 27。</p>
+</div>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<div class="example-block">
+<p><strong>输入：</strong> <span class="example-io">events = [[5,1,1],[1,8,1],[5,1,1]], transitionCost = [[0,2,9],[9,0,9],[9,9,0]], decay = [1,1,1]</span></p>
+
+<p><strong>输出：</strong> <span class="example-io">11</span></p>
+
+<p><strong>解释：</strong></p>
+
+<p>选择状态 <code>[0, 1, 1]</code>。</p>
+
+<table border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" style="border-collapse:collapse;">
+	<thead>
+		<tr>
+			<th scope="col" style="text-align:center;">步骤</th>
+			<th scope="col" style="text-align:center;">状态</th>
+			<th scope="col" style="text-align:center;">得分</th>
+			<th scope="col" style="text-align:center;">惩罚</th>
+			<th scope="col" style="text-align:center;">累积得分</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">5</td>
+			<td style="text-align:center;">0 (免费)</td>
+			<td style="text-align:center;">5</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">1</td>
+			<td style="text-align:center;">1</td>
+			<td style="text-align:center;">8</td>
+			<td style="text-align:center;">2 (切换)</td>
+			<td style="text-align:center;">11</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">2</td>
+			<td style="text-align:center;">1</td>
+			<td style="text-align:center;">1</td>
+			<td style="text-align:center;">1 (保持, k = 1)</td>
+			<td style="text-align:center;">11</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>因此，答案是 11。</p>
+</div>
+
+<p><strong class="example">示例 3：</strong></p>
+
+<div class="example-block">
+<p><strong>输入：</strong> <span class="example-io">events = [[6,2,1],[6,2,1],[6,2,1]], transitionCost = [[0,9,9],[9,0,9],[9,9,0]], decay = [1,1,1]</span></p>
+
+<p><strong>输出：</strong> <span class="example-io">15</span></p>
+
+<p><strong>解释：</strong></p>
+
+<p>选择状态 <code>[0, 0, 0]</code>。</p>
+
+<table border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" style="border-collapse:collapse;">
+	<thead>
+		<tr>
+			<th scope="col" style="text-align:center;">步骤</th>
+			<th scope="col" style="text-align:center;">状态</th>
+			<th scope="col" style="text-align:center;">得分</th>
+			<th scope="col" style="text-align:center;">惩罚</th>
+			<th scope="col" style="text-align:center;">累积得分</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">6</td>
+			<td style="text-align:center;">0 (免费)</td>
+			<td style="text-align:center;">6</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">1</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">6</td>
+			<td style="text-align:center;">1 (保持, k = 1)</td>
+			<td style="text-align:center;">11</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">2</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">6</td>
+			<td style="text-align:center;">2 (保持, k = 2)</td>
+			<td style="text-align:center;">15</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>因此，答案是 15。</p>
+</div>
+
+<p><strong class="example">示例 4：</strong></p>
+
+<div class="example-block">
+<p><strong>输入：</strong> <span class="example-io">events = [[-1,-4,-4],[-1,-4,-4]], transitionCost = [[0,5,5],[5,0,5],[5,5,0]], decay = [3,3,3]</span></p>
+
+<p><strong>输出：</strong> <span class="example-io">-5</span></p>
+
+<p><strong>解释：</strong></p>
+
+<p>选择状态 <code>[0, 0]</code>。</p>
+
+<table border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" style="border-collapse:collapse;">
+	<thead>
+		<tr>
+			<th scope="col" style="text-align:center;">步骤</th>
+			<th scope="col" style="text-align:center;">状态</th>
+			<th scope="col" style="text-align:center;">得分</th>
+			<th scope="col" style="text-align:center;">惩罚</th>
+			<th scope="col" style="text-align:center;">累积得分</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">-1</td>
+			<td style="text-align:center;">0 (免费)</td>
+			<td style="text-align:center;">-1</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">1</td>
+			<td style="text-align:center;">0</td>
+			<td style="text-align:center;">-1</td>
+			<td style="text-align:center;">3 (保持, k = 1)</td>
+			<td style="text-align:center;">-5</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>因此，答案是 -5。</p>
+</div>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>1 &lt;= n == events.length &lt;= 1000</code></li>
+	<li><code>events[i].length == 3</code></li>
+	<li><code>-10<sup>5</sup> &lt;= events[i][j] &lt;= 10<sup>5</sup></code></li>
+	<li><code>transitionCost.length == transitionCost[u].length == 3</code></li>
+	<li><code>0 &lt;= transitionCost[u][v] &lt;= 10<sup>9</sup></code></li>
+	<li><code>transitionCost[u][u] == 0</code></li>
+	<li><code>decay.length == 3</code></li>
+	<li><code>0 &lt;= decay[s] &lt;= 10<sup>5</sup></code></li>
+</ul>
